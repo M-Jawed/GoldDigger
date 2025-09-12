@@ -1,0 +1,21 @@
+{
+  "name": "golddigger",
+  "version": "1.0.0",
+  "description": "A simple solo project using nodejs to create a golddigger",
+  "homepage": "https://github.com/M-Jawed/GoldDigger#readme",
+  "bugs": {
+    "url": "https://github.com/M-Jawed/GoldDigger/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M-Jawed/GoldDigger.git"
+  },
+  "license": "ISC",
+  "author": "Jawed",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  }
+}
