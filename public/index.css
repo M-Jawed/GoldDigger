@@ -153,6 +153,9 @@ input::placeholder {
 
 dialog {
     max-width: 280px;
+    display: none;
+    z-index: 1;
+    margin-top: 80px;
     border-radius: 10px;
     border: 2px solid var(--dark-gold);
     background-color: var(--brown);
