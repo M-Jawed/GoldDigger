@@ -11,16 +11,22 @@ const PORT = 8000
 const server = http.createServer(async (req, res) => {
     if(req.url === '/api'){
         if(req.method === 'GET'){
+
             const filePath = path.join('data', 'data.json')
             const readFile = await fs.readFile(filePath, 'utf8')
+
             sendJSON(res, 201, 'application/json', readFile)
+
         } else if (req.method === 'POST'){
-            const newData = await parsedJsonBody(req)
-            const filePath = path.join('data', 'data.json')
+            const newData = await parsedJsonBody(req, res)
+            
             const data = await getData()
             data.push(newData)
+
+            const filePath = path.join('data', 'data.json')
             await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf8')
-            sendJSON(res, 201, 'application/json', JSON.stringify(newData))
+
+            return sendJSON(res, 201, 'application/json', JSON.stringify(newData))
         }
     }
     const filePath = path.join('public', req.url === '/' ? 'index.html' : req.url)

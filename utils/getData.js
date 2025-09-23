@@ -5,10 +5,16 @@ export const getData = async () => {
     try {
         const filePath = path.join('data', 'data.json')
         const readFile = await fs.readFile(filePath, 'utf8')
-        const parsedJSON = JSON.parse(readFile)
-        return parsedJSON
+
+        if(!readFile.trim()){
+            return []
+        }
+        return JSON.parse(readFile)
     }catch(err){
-        console.log(err)
-        return
+        if(err.code === 'ENOENT'){
+            return []
+        }
+        console.log('Error reading data.json'. err)
+        return []
     }
 }
